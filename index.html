@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project SparkL — Student Directory & Multi-Year Profile (Prototype)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sim-banner">
+    SIMULATED SAMPLE DATA ONLY — Fictional student and educator display records; no real personal data.
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1>Project SparkL — Student Directory &amp; Profile</h1>
+        <p>Student records and educator monitoring prototype</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="view-switcher" aria-label="Choose record view">
+      <button id="students-view-btn" type="button" class="btn view-tab is-active" aria-pressed="true">Student Records</button>
+      <button id="educators-view-btn" type="button" class="btn view-tab" aria-pressed="false">Educator Monitoring</button>
+    </nav>
+
+    <section class="controls-card" aria-label="Directory filters">
+      <div class="field-group">
+        <label for="search-input">Search by Student Name or UID</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="e.g. Aarav or SPK-2024-001"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="centre-select">Filter by Centre</label>
+        <select id="centre-select">
+          <option value="">All Centres</option>
+        </select>
+      </div>
+
+      <button id="clear-filters-btn" type="button" class="btn">Clear Filters</button>
+    </section>
+
+    <section id="educator-view" class="hidden" aria-labelledby="educator-view-heading">
+      <div class="status-bar educator-intro">
+        <div>
+          <h2 id="educator-view-heading">Educator Monitoring</h2>
+          <p>Five monitoring fields are shown for layout review. Values are placeholders, not SparkL results.</p>
+        </div>
+        <span id="educator-count"></span>
+      </div>
+      <div id="educator-grid" class="educator-grid"></div>
+    </section>
+
+    <section id="directory-view">
+      <div class="status-bar">
+        <span id="results-count">Loading simulated records...</span>
+      </div>
+
+      <div id="directory-grid" class="directory-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <h2>No matching student records found</h2>
+        <p>Try checking the spelling of the name or UID, or clear the centre filter to view all simulated students.</p>
+        <button id="empty-reset-btn" type="button" class="btn btn-primary">Reset Search &amp; Filters</button>
+      </div>
+    </section>
+
+    <section id="profile-view" class="profile-panel hidden" aria-live="polite">
+      <div style="margin-bottom: 14px;">
+        <button id="back-to-directory-btn" type="button" class="btn">&larr; Back to Student Directory</button>
+      </div>
+      <div id="profile-content"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="educators.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
